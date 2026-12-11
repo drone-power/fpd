@@ -1,13 +1,15 @@
 import matplotlib.pyplot as plt
 
-kp = 1.663
-kd = 2.332
+kp = 9.669
+kd = 4.721
+kp2 = 0.00175
+kd2 = 0.40611
 
 mass = 1.0
 g = 9.81
 dt = 0.01
 frm = 200.0
-target = 256.0
+target = 20
 
 z = 0.0
 zv = 0.0
@@ -17,9 +19,9 @@ time_history = []
 z_history = []
 
 
-for i in range(2000):
+for i in range(500):
     delta = target - z
-    f = kp * delta - kd * zv + g * mass
+    f = kp * delta - kd * zv + g * mass - kp2*delta**2 - kd2*zv**2
     
     if f < 0:
         f = 0
