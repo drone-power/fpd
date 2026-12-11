@@ -1,13 +1,13 @@
 import matplotlib.pyplot as plt
 
-kp = 38.0
-kd = 36.9
+kp = 1.663
+kd = 2.332
 
 mass = 1.0
 g = 9.81
 dt = 0.01
 frm = 200.0
-target = 20.0
+target = 256.0
 
 z = 0.0
 zv = 0.0
@@ -17,7 +17,7 @@ time_history = []
 z_history = []
 
 
-for i in range(300):
+for i in range(2000):
     delta = target - z
     f = kp * delta - kd * zv + g * mass
     
@@ -37,7 +37,7 @@ for i in range(300):
 
 plt.figure(figsize=(10, 6))
 plt.plot(time_history, z_history, color='blue', linewidth=2, label='Высота дрона')
-plt.axhline(y=target, color='red', linestyle='--', label='Цель (20 м)')
+plt.axhline(y=target, color='red', linestyle='--', label=f'Цель ({target} м)')
 
 plt.title('Полет дрона с PD-регулятором')
 plt.xlabel('Время (секунды)')
