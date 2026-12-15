@@ -30,7 +30,7 @@ z = 0.0
 zv = 0.0
 
 f = 0.0
-kp = 9.669
+kp = 9.670
 kd = 4.721
 kp2 = 0.00175
 kd2 = 0.40611
@@ -41,7 +41,7 @@ ne = 0
 J = [[kp, kd, kp2, kd2]]
 R = []
 for h in range(99):
-    J.append([J[0][0]+random.random()-0.5, J[0][1]+random.random()-0.5, J[0][2]+0.01*random.random()-0.005, 0.01*J[0][3]+random.random()-0.005])
+    J.append([J[0][0]+random.random()-0.5, J[0][1]+random.random()-0.5, J[0][2]+0.01*random.random()-0.005, J[0][3]+0.01*random.random()-0.005])
 
 for j in range(50):
     for k in range(100):
@@ -54,7 +54,7 @@ for j in range(50):
             c = 0
             z = 0.0
             zv = 0.0
-            for i in range(4000):
+            for i in range(3000):
                 delta = target-z
                 f = frc(kp, kd, kp2, kd2, delta, g, mass, zv, frm)
                 z, zv = upd(z, zv, g, f, mass, dt)
@@ -69,7 +69,7 @@ for j in range(50):
                     fi.write(str((kp, kd, kp2, kd2))+'\n')
                     R[-1] += i-100
                     break
-                if i == 3999:
+                if i == 2999:
                     R[-1] += 1000000
             if R[-1] >= 1000000:
                 break
@@ -85,7 +85,7 @@ for j in range(50):
     J = []
     J.append(D)
     for h in range(99):
-        J.append([J[0][0]+random.random()-0.5, J[0][1]+random.random()-0.5, J[0][2]+0.01*random.random()-0.005, 0.01*J[0][3]+random.random()-0.005])
+        J.append([J[0][0]+random.random()-0.5, J[0][1]+random.random()-0.5, J[0][2]+0.01*random.random()-0.005, J[0][3]+0.01*random.random()-0.005])
     R = []
     print(j, mn, ne)
     print(D)
